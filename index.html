@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mastering POO: Clases, Constructores e Interfaces</title>
+    <style>
+        :root {
+            --bg: #0d1117;
+            --card-bg: #161b22;
+            --accent: #58a6ff;
+            --kotlin: #8957e5;
+            --text: #c9d1d9;
+            --code-bg: #010409;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 0;
+            border-bottom: 1px solid #30363d;
+            margin-bottom: 40px;
+        }
+
+        h1 { color: var(--accent); margin-bottom: 10px; }
+        h2 { color: var(--kotlin); border-left: 4px solid var(--kotlin); padding-left: 15px; margin-top: 40px; }
+
+        .card {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid #30363d;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        .key-concepts {
+            background: rgba(88, 166, 255, 0.1);
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+
+        .key-concepts b { color: var(--accent); }
+
+        pre {
+            background: var(--code-bg);
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+            border: 1px solid #30363d;
+            font-size: 14px;
+        }
+
+        code { font-family: 'Consolas', monospace; color: #d2a8ff; }
+
+        .tag {
+            background: var(--kotlin);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            text-transform: uppercase;
+            font-weight: bold;
+            margin-bottom: 10px;
+            display: inline-block;
+        }
+
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%; /* Relación de aspecto 16:9 */
+            height: 0;
+            overflow: hidden;
+            border-radius: 12px;
+            background: #000;
+            margin-top: 20px;
+            border: 2px solid var(--accent);
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        @media (max-width: 600px) {
+            body { padding: 10px; }
+            .card { padding: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Fundamentos Esenciales de POO</h1>
+        <p>Guía técnica de Clases, Constructores e Interfaces en Kotlin</p>
+    </header>
+
+    <section>
+        <h2>1. Clases y Objetos</h2>
+        <div class="card">
+            <p>La <b>Clase</b> es el plano arquitectónico (blueprint) que define las propiedades y comportamientos. El <b>Objeto</b> es la construcción física basada en ese plano.</p>
+            
+            
+
+            <div class="key-concepts">
+                <b>Conceptos Clave:</b>
+                <ul>
+                    <li><b>Estado:</b> Datos almacenados en variables (Propiedades).</li>
+                    <li><b>Comportamiento:</b> Acciones que puede realizar (Métodos/Funciones).</li>
+                    <li><b>Instanciación:</b> El acto de crear un objeto a partir de una clase.</li>
+                </ul>
+            </div>
+
+            <p><span class="tag">Ejemplo 1</span> Definición básica:</p>
+            <pre><code>class Smartphone {
+    var bateria = 100
+    fun llamar() { println("Llamando...") }
+}</code></pre>
+
+            <p><span class="tag">Ejemplo 2</span> Creación del objeto:</p>
+            <pre><code>val miCelular = Smartphone()
+miCelular.llamar()
+println(miCelular.bateria)</code></pre>
+        </div>
+    </section>
+
+    <section>
+        <h2>2. Constructor</h2>
+        <div class="card">
+            <p>El <b>Constructor</b> es una función especial que se ejecuta automáticamente al crear un objeto. Su objetivo principal es inicializar las propiedades del objeto con valores específicos.</p>
+            
+            <div class="key-concepts">
+                <b>Conceptos Clave:</b>
+                <ul>
+                    <li><b>Constructor Primario:</b> Se define directamente en la cabecera de la clase.</li>
+                    <li><b>Bloque init:</b> Código que se ejecuta inmediatamente después del constructor.</li>
+                    <li><b>Parámetros:</b> Valores necesarios para "configurar" el objeto al nacer.</li>
+                </ul>
+            </div>
+
+            <p><span class="tag">Ejemplo 1</span> Constructor primario con propiedades:</p>
+            <pre><code>class Usuario(val nombre: String, val email: String) 
+// Se crea e inicializa en una sola línea</code></pre>
+
+            <p><span class="tag">Ejemplo 2</span> Constructor con lógica inicial (init):</p>
+            <pre><code>class BaseDeDatos(val nombre: String) {
+    init {
+        println("Conectando a la base de datos: $nombre")
+    }
+}</code></pre>
+        </div>
+    </section>
+
+    <section>
+        <h2>3. Interfaz</h2>
+        <div class="card">
+            <p>Una <b>Interfaz</b> es un contrato que define un conjunto de métodos que una clase <i>debe</i> implementar. A diferencia de las clases, las interfaces no pueden mantener un estado (datos temporales).</p>
+
+            
+
+            <div class="key-concepts">
+                <b>Conceptos Clave:</b>
+                <ul>
+                    <li><b>Contrato:</b> Obliga a la clase a cumplir con ciertas funciones.</li>
+                    <li><b>Abstracción:</b> No importa <i>cómo</i> se hace, solo que <i>se haga</i>.</li>
+                    <li><b>Implementación múltiple:</b> Una clase puede cumplir varios contratos a la vez.</li>
+                </ul>
+            </div>
+
+            <p><span class="tag">Ejemplo 1</span> Definición del contrato:</p>
+            <pre><code>interface Reproductor {
+    fun play()
+    fun stop()
+}</code></pre>
+
+            <p><span class="tag">Ejemplo 2</span> Implementación en una clase:</p>
+            <pre><code>class SpotifyPlayer : Reproductor {
+    override fun play() { println("Reproduciendo música...") }
+    override fun stop() { println("Música detenida") }
+}</code></pre>
+        </div>
+    </section>
+<section>
+        <h2>Video Explicativo</h2>
+        <div class="card">
+            <p>Mira este video para reforzar los conceptos de Programación Orientada a Objetos que acabamos de revisar:</p>
+            <div class="video-container">
+                <iframe 
+                    src="https://www.youtube.com/embed/-OMqIjhBVlM" 
+                    title="YouTube video player" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    allowfullscreen>
+                </iframe>
+            </div>
+        </div>
+    </section>
+    <footer style="text-align: center; color: #666; margin-top: 50px; padding-bottom: 30px;">
+        <p>Desarrollado para Guía Educativa de Android Studio</p>
+    </footer>
+</div>
+
+</body>
+</html>
